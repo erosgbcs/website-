@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Website with Pictures & Hearts</title>
+  <style>
+    body {
+      background: #111;
+      color: #0f0;
+      font-family: monospace;
+      padding: 20px;
+      overflow: hidden; /* so hearts don’t create scrollbars */
+    }
+    #output {
+      margin-top: 20px;
+      white-space: pre-line;
+      color: pink;   /* typing text will be red */
+    }
+    input, button {
+      padding: 5px;
+      font-size: 16px;
+    }
+    img {
+      margin-top: 20px;
+      max-width: 200px;
+      display: none;
+      animation: heartbeat 1s infinite; /* bouncing heartbeat */
+    }
+
+    /* Heartbeat animation for picture */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(0.95); }
+      75% { transform: scale(1.05); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 24px;
+      animation: floatUp 3s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-200px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h2 id="title">Enter your lover’s name 💕</h2>
+  <input type="text" id="nameInput" placeholder="Enter your name">
+  <button onclick="checkName()">Submit</button>
+  
+
+  <div id="output"></div>
+
+  <!-- Pictures -->
+  <img id="lynPic" src="lyn.jpg" alt="Picture for Lyn">
+  <img id="otherPic" src="angry.jpg" alt="Picture for others">
+
+  <script>
+    function typingPrint(text, showPic) {
+      let output = document.getElementById("output");
+      let lynPic = document.getElementById("lynPic");
+      let otherPic = document.getElementById("otherPic");
+
+      // Clear old text + hide both images
+      output.innerHTML = ""; 
+      lynPic.style.display = "none";
+      otherPic.style.display = "none";
+
+      let i = 0;
+      function typeChar() {
+        if (i < text.length) {
+          output.innerHTML += text.charAt(i);
+          i++;
+          setTimeout(typeChar, 50);
+        }
+      }
+      typeChar();
+
+      // Show image after typing finishes
+      setTimeout(() => {
+        if (showPic === "lyn") {
+          lynPic.style.display = "block";
+          startHearts(); // ❤️ show hearts
+        } else if (showPic === "other") {
+          otherPic.style.display = "block";
+        }
+      }, text.length * 50 + 200);
+    }
+
+    function checkName() {
+      let x = document.getElementById("nameInput").value.trim().toLowerCase();
+      if (x === "lyn") {
+        typingPrint("hi lyn\niloveyouuuu", "lyn");
+      } else {
+        typingPrint("wrong puhh", "other");
+      }
+    }
+
+    // Function to create floating hearts
+    function startHearts() {
+      setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "50px";
+        document.body.appendChild(heart);
+
+        // Remove after animation
+        setTimeout(() => {
+          heart.remove();
+        }, 3000);
+      }, 500); // every 0.5s a heart floats up
+    }
+  </script>
+</body>
+</html>
